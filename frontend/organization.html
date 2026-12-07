@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization | TrelluWork</title>
+    <link rel="stylesheet" href="organization.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">TrelluWork</h2>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" class="active">Organization</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <a href="dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <div class="user-profile">
+                <div class="avatar" id="avatar">U</div>
+                <span id="username">Loading...</span>
+            </div>
+        </header>
+
+        <!-- Organization Details -->
+        <section class="organization-header">
+
+            <div class="organization-info">
+                <span class="section-label">WORKSPACE</span>
+
+                <h1 id="orgName">Loading organization...</h1>
+
+                <p id="orgDescription">
+                    Loading description...
+                </p>
+            </div>
+
+            <button id="createBoardButton" class="primary-button">
+                + Create Board
+            </button>
+
+        </section>
+
+        <!-- Create Board Form -->
+        <section id="boardForm" class="form-card hidden">
+
+            <h2>Create New Board</h2>
+
+            <form id="createBoardForm">
+
+                <div class="form-group">
+                    <label for="boardName">Board Name</label>
+
+                    <input
+                        type="text"
+                        id="boardName"
+                        placeholder="Enter board name"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="boardDescription">Description</label>
+
+                    <textarea
+                        id="boardDescription"
+                        placeholder="What is this board about?"
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button
+                        type="submit"
+                        id="saveBoardButton"
+                        class="primary-button"
+                    >
+                        Create Board
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelButton"
+                        class="secondary-button"
+                    >
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Messages -->
+        <div id="message" role="status"></div>
+
+        <!-- Boards -->
+        <section class="boards-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Boards</h2>
+                    <p>Manage your organization's projects.</p>
+                </div>
+
+                <span id="boardCount" class="board-count">0 Boards</span>
+            </div>
+
+            <div id="boardList" class="board-list">
+                <p class="loading">Loading boards...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="organization.js"></script>
+</body>
+</html>

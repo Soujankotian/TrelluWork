@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrelluWork - Board</title>
+    <link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>TrelluWork</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="organization.html" class="nav-link">
+                    <span>▦</span> Organization
+                </a>
+
+                <a href="javascript:void(0)" class="nav-link active">
+                    <span>▤</span> Board
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-button">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">
+                        <a href="dashboard.html">Dashboard</a>
+                        /
+                        <a href="organization.html">Organization</a>
+                        / Board
+                    </p>
+
+                    <h2 id="boardName">Loading board...</h2>
+                    <p id="boardDescription" class="board-description"></p>
+                </div>
+
+                <div class="user-area">
+                    <div class="avatar" id="userAvatar">U</div>
+                    <span id="username">User</span>
+                </div>
+            </header>
+
+
+            <!-- Board Toolbar -->
+            <section class="board-toolbar">
+                <div>
+                    <h3>Tasks</h3>
+                    <p>Manage and track your team's work.</p>
+                </div>
+
+                <button id="openIssueFormButton" class="primary-button">
+                    + Create Issue
+                </button>
+            </section>
+
+
+            <!-- Message -->
+            <div id="message" class="message hidden"></div>
+
+
+            <!-- Create Issue Form -->
+            <section id="issueFormSection" class="issue-form-section hidden">
+
+                <div class="form-heading">
+                    <div>
+                        <h3>Create a new issue</h3>
+                        <p>Add a task to this board.</p>
+                    </div>
+
+                    <button id="closeIssueFormButton" class="close-button"
+                        type="button">✕</button>
+                </div>
+
+                <form id="issueForm">
+
+                    <div class="form-group">
+                        <label for="issueTitle">Issue title</label>
+                        <input
+                            type="text"
+                            id="issueTitle"
+                            placeholder="Enter issue title"
+                            maxlength="200"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueDescription">Description</label>
+                        <textarea
+                            id="issueDescription"
+                            placeholder="Describe the task..."
+                            rows="4"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issuePriority">Priority</label>
+                        <select id="issuePriority" required>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HIGH">High</option>
+                            <option value="URGENT">Urgent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelIssueButton"
+                            class="secondary-button">
+                            Cancel
+                        </button>
+
+                        <button type="submit" id="createIssueButton"
+                            class="primary-button">
+                            Create Issue
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+
+            <!-- Kanban Board -->
+            <section class="kanban-board">
+
+                <div class="kanban-column">
+                    <div class="column-heading">
+                        <h3>Backlog</h3>
+                        <span class="task-count" id="count-BACKLOG">0</span>
+                    </div>
+                    <div class="issue-list" id="BACKLOG"></div>
+                </div>
+
+
+                <div class="kanban-column">
+                    <div class="column-heading">
+                        <h3>To Do</h3>
+                        <span class="task-count" id="count-TODO">0</span>
+                    </div>
+                    <div class="issue-list" id="TODO"></div>
+                </div>
+
+
+                <div class="kanban-column">
+                    <div class="column-heading">
+                        <h3>In Progress</h3>
+                        <span class="task-count" id="count-IN_PROGRESS">0</span>
+                    </div>
+                    <div class="issue-list" id="IN_PROGRESS"></div>
+                </div>
+
+
+                <div class="kanban-column">
+                    <div class="column-heading">
+                        <h3>In Review</h3>
+                        <span class="task-count" id="count-IN_REVIEW">0</span>
+                    </div>
+                    <div class="issue-list" id="IN_REVIEW"></div>
+                </div>
+
+
+                <div class="kanban-column">
+                    <div class="column-heading">
+                        <h3>Done</h3>
+                        <span class="task-count" id="count-DONE">0</span>
+                    </div>
+                    <div class="issue-list" id="DONE"></div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="board.js"></script>
+</body>
+</html>

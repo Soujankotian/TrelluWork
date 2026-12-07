@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrelluWork | Authentication</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+        <div class="left-section">
+
+            <h1 class="logo">TrelluWork</h1>
+
+            <div class="welcome">
+                <h2>Organize your work.<br>Achieve more.</h2>
+
+                <p>
+                    Manage projects, organize tasks and
+                    collaborate with your team in one place.
+                </p>
+            </div>
+
+            <p class="copyright">© 2026 TrelluWork</p>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="right-section">
+
+            <div class="form-container">
+
+                <div id="message" class="message"></div>
+
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+
+                    <h2>Welcome back!</h2>
+
+                    <p class="subtitle">
+                        Login to continue to your workspace.
+                    </p>
+
+                    <label for="loginEmail">Email address</label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="loginPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit" id="loginButton">
+                        Login
+                    </button>
+
+                    <p class="switch-text">
+                        Don't have an account?
+                        <a href="#" id="showSignup">Sign up</a>
+                    </p>
+
+                </form>
+
+
+                <!-- SIGNUP FORM -->
+                <form id="signupForm" class="hidden">
+
+                    <h2>Create an account</h2>
+
+                    <p class="subtitle">
+                        Start organizing your work today.
+                    </p>
+
+                    <label for="signupUsername">Username</label>
+
+                    <input
+                        type="text"
+                        id="signupUsername"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+                    <label for="signupEmail">Email address</label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="signupPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                    <button type="submit" id="signupButton">
+                        Create account
+                    </button>
+
+                    <p class="switch-text">
+                        Already have an account?
+                        <a href="#" id="showLogin">Login</a>
+                    </p>
+
+                </form>
+
+
+                <!-- LOGGED IN VIEW -->
+                <div id="loggedInView" class="hidden">
+
+                    <h2>You're logged in!</h2>
+
+                    <p class="subtitle" id="userInfo">
+                        Authentication successful.
+                    </p>
+
+                    <button type="button" id="logoutButton">
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

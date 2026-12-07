@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TrelluWork | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">TrelluWork</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#organizations">Organizations</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back to your workspace!</p>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar" id="avatar">U</div>
+                    <span id="username">Loading...</span>
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+            <section class="overview">
+
+                <h2>Overview</h2>
+
+                <div class="overview-cards">
+
+                    <div class="card">
+                        <span class="card-icon">🏢</span>
+                        <h3 id="organizationCount">0</h3>
+                        <p>Organizations</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-icon">📋</span>
+                        <h3>--</h3>
+                        <p>Boards</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-icon">✓</span>
+                        <h3>--</h3>
+                        <p>Tasks</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORGANIZATIONS -->
+            <section class="organizations" id="organizations">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Your Organizations</h2>
+                        <p>Manage your workspaces and projects.</p>
+                    </div>
+
+                    <button id="createOrgButton">
+                        + Create Organization
+                    </button>
+
+                </div>
+
+
+                <!-- CREATE ORGANIZATION FORM -->
+                <form id="organizationForm" class="organization-form hidden">
+
+                    <h3>Create a new organization</h3>
+
+                    <label for="orgName">Organization name</label>
+
+                    <input
+                        type="text"
+                        id="orgName"
+                        placeholder="Enter organization name"
+                        required
+                    >
+
+                    <label for="orgDescription">Description</label>
+
+                    <textarea
+                        id="orgDescription"
+                        placeholder="Describe your organization"
+                    ></textarea>
+
+                    <div class="form-buttons">
+
+                        <button type="submit" id="saveOrgButton">
+                            Create
+                        </button>
+
+                        <button type="button" id="cancelOrgButton">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- MESSAGES -->
+                <div id="message"></div>
+
+
+                <!-- ORGANIZATION LIST -->
+                <div id="organizationList" class="organization-list">
+
+                    <p class="loading">Loading organizations...</p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>
