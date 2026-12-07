@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://trelluwork.onrender.com";
 
 // Get JWT token
 const token = localStorage.getItem("token");

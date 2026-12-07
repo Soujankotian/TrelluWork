@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://trelluwork.onrender.com";
 
 // Forms
 const loginForm = document.getElementById("loginForm");

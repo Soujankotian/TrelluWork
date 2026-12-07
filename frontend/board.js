@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://trelluwork.onrender.com";
 
 const token = localStorage.getItem("token");
 const boardId = localStorage.getItem("selectedBoardId");
