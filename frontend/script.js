@@ -65,7 +65,26 @@ function clearMessage() {
 
 
 // ------------------------------------------------
-// 3. TOKEN FUNCTIONS
+// 3. GET ERROR MESSAGE FROM BACKEND
+// ------------------------------------------------
+
+function getErrorMessage(data, fallback) {
+
+    if (data.errors && data.errors.length > 0) {
+
+        return data.errors
+            .map(error => error.message)
+            .join(", ");
+
+    }
+
+    return data.message || fallback;
+
+}
+
+
+// ------------------------------------------------
+// 4. TOKEN FUNCTIONS
 // ------------------------------------------------
 
 function saveToken(token) {
@@ -90,7 +109,7 @@ function removeToken() {
 
 
 // ------------------------------------------------
-// 4. SIGNUP API
+// 5. SIGNUP API
 // ------------------------------------------------
 
 signupForm.addEventListener("submit", async function(event) {
@@ -129,10 +148,11 @@ signupForm.addEventListener("submit", async function(event) {
 
         const signupData = await signupResponse.json();
 
+        // Check signup response
         if (!signupResponse.ok) {
 
             throw new Error(
-                signupData.message || "Signup failed"
+                getErrorMessage(signupData, "Signup failed")
             );
 
         }
@@ -166,7 +186,10 @@ signupForm.addEventListener("submit", async function(event) {
             if (!loginResponse.ok) {
 
                 throw new Error(
-                    loginData.message || "Account created, but automatic login failed. Please log in."
+                    getErrorMessage(
+                        loginData,
+                        "Account created, but automatic login failed. Please log in."
+                    )
                 );
 
             }
@@ -212,7 +235,7 @@ signupForm.addEventListener("submit", async function(event) {
 
 
 // ------------------------------------------------
-// 5. LOGIN API
+// 6. LOGIN API
 // ------------------------------------------------
 
 loginForm.addEventListener("submit", async function(event) {
@@ -252,7 +275,7 @@ loginForm.addEventListener("submit", async function(event) {
         if (!response.ok) {
 
             throw new Error(
-                data.message || "Login failed"
+                getErrorMessage(data, "Login failed")
             );
 
         }
@@ -300,7 +323,7 @@ loginForm.addEventListener("submit", async function(event) {
 
 
 // ------------------------------------------------
-// 6. AUTHENTICATION CHECK USING /me
+// 7. AUTHENTICATION CHECK USING /me
 // ------------------------------------------------
 
 async function checkAuthentication() {
@@ -379,7 +402,7 @@ async function checkAuthentication() {
 
 
 // ------------------------------------------------
-// 7. LOGOUT
+// 8. LOGOUT
 // ------------------------------------------------
 
 logoutButton.addEventListener("click", function() {
@@ -395,7 +418,7 @@ logoutButton.addEventListener("click", function() {
 
 
 // ------------------------------------------------
-// 8. CHECK TOKEN WHEN PAGE LOADS
+// 9. CHECK TOKEN WHEN PAGE LOADS
 // ------------------------------------------------
 
 document.addEventListener("DOMContentLoaded", async function() {
