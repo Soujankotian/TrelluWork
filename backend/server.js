@@ -7,17 +7,26 @@ const bcrypt = require("bcrypt");
 const authMiddleware = require("./middleware");
 const app = express();
 
+const {
+    signupSchema,
+    signinSchema,
+    validate
+} = require("./validation");
+
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+
 
 // PostgreSQL connection
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL
 });
 
+
 // SIGNUP ENDPOINT
-app.post("/signup", async (req, res) => {
+app.post("/signup",validate(signupSchema), async (req, res) => {
     try {
         const username = req.body.username;
         const emailid = req.body.emailid;
@@ -71,7 +80,7 @@ app.post("/signup", async (req, res) => {
     }
 });
 
-app.post("/signin", async (req, res) => {
+app.post("/signin",validate(signinSchema), async (req, res) => {
     try {
         const emailid = req.body.emailid;
         const password = req.body.password;
